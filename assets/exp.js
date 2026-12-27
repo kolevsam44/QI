@@ -17,6 +17,7 @@ function other(){const M=window.QI_TMAP;if(!M)return'index.html';
  if(!top){p=$$('main p[id]').find(x=>x.offsetParent&&x.getBoundingClientRect().bottom>200)||null;$$('main section[id^="sec-"]').forEach(x=>{if(x.getBoundingClientRect().top<140)cur=x})}
  if(lec){const m=M[lec]||{};
   if(top){const f=$$('main section[id^="sec-"]').map(x=>m[x.id]).find(Boolean);return f?'t'+f[0]+'.html':'index.html'}
+  if(p&&m[p.id])return't'+m[p.id][0]+'.html#'+p.id; /* уводен текст на лекция: единицата е самият абзац */
   for(const k of up(p))if(m[k])return't'+m[k][0]+'.html#'+p.id;
   for(const k of(cur?[cur.id].concat(up(cur.parentElement)):[]))if(m[k])return't'+m[k][0]+'.html#'+m[k][1];
   return'index.html'}
