@@ -1,0 +1,29 @@
+/* QI, експериментална версия: избор на изложение (по изнесени лекции / тематично), съдържание по теми, страници по теми */
+body:not(.them) .by-them,body.them .by-lec{display:none!important}
+.expo{margin:0 0 10px}.expo .lb{display:block;font:600 12px/1 var(--ui);color:var(--mut);padding:0 4px 6px}.expo .seg{padding:0}
+.seg button[data-expo]{min-height:40px;padding:4px 6px;line-height:1.15}
+.thp{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh);padding:14px 14px 8px;margin-bottom:11px;scroll-margin-top:58px}
+.thp h2{font:700 1.13em/1.27 var(--tx);margin:0 0 9px;text-wrap:balance}.thp h2 small{display:block;font:600 13px/1.4 var(--ui);color:var(--ac);margin-bottom:2px}
+.thp>p{font-size:.95em;line-height:1.5;margin:0 0 9px}.thp .thm{font:500 13px/1.45 var(--ui);color:var(--mut)}.thi .btns{margin:2px 0 8px}
+.thi .btns button{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line);font:600 14px/1 var(--ui);color:var(--ink);background:var(--card);cursor:pointer}
+.thc{border-top:1px solid var(--line);scroll-margin-top:58px}.thc summary{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:baseline;padding:9px 2px;cursor:pointer;list-style:none;font:600 15px/1.33 var(--ui)}
+.thc summary::-webkit-details-marker{display:none}.thc summary .n{color:var(--ac);min-width:22px}.thc summary small{display:block;font:400 12.5px/1.4 var(--ui);color:var(--mut);margin-top:2px}
+.thc summary:after{content:"+";color:var(--ac);font-weight:600}.thc[open] summary:after{content:"–"}.thc[open]{padding-bottom:6px}
+.thc .toc{margin:0 0 4px 28px}.thc .toc a{font-weight:400;font-size:14.5px}.thc .toc .n{min-width:38px}
+.thp h2 a{color:inherit;text-decoration:none}.thi .btns{display:flex;flex-wrap:wrap;gap:8px}.thi .btns a.pri{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:8px;font:600 14px/1 var(--ui);background:var(--ac);color:#fff;text-decoration:none}
+/* страници по теми: откъде е разделът (вижда се само при отбелязани редакторски бележки) */
+.card p.src{font:500 12.5px/1.3 var(--ui);color:var(--mut);margin:.2em 0 .5em;text-align:left;hyphens:manual}
+.tm>span.by-them a{white-space:nowrap}
+/* карта след всеки раздел в страниците на лекциите (докато текстът по теми не е сглобен) */
+.thcard{margin:1.1em 0 .4em;border:1px solid var(--line);border-left:3px solid var(--ac);border-radius:8px;padding:8px 10px 6px;font:400 13.5px/1.35 var(--ui);background:var(--card)}
+.thcard a{text-decoration:none;color:var(--ink)}.thcard small{display:block;font:600 11.5px/1.3 var(--ui);color:var(--mut);margin-bottom:1px}
+.thcard .hd{display:block;font-weight:600;padding-bottom:6px}.thcard .hd span{color:var(--ac)}
+.thcard .pn2{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid var(--line);padding-top:6px}.thcard .pn2 a{min-width:0}.thcard .pn2 .nx{text-align:right;grid-column:2}.thcard .pn2 .pv{grid-column:1}
+.thcard .pn2 span{display:block;overflow-wrap:anywhere}.thcard b{font-weight:600;color:var(--ac)}
+/* четене “по точки”: втори ред на лентата със “свий” и “развий”, успоредно на “назад” и “напред” */
+.ctx2{display:none}
+body.outline .ctx{border-radius:8px 8px 0 0;border-bottom:0;padding-bottom:1px}
+body.outline .ctx2{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px;padding:1px 5px 5px 51px}
+.ctx2 .vs{flex:1;min-width:0;font:400 12.5px/1.25 var(--ui);color:var(--mut)}
+.ctx .jb,.ctx2 .jb{min-width:62px;text-align:center}
+@media print{.expo,.ctx2,.thcard{display:none!important}}
