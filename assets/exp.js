@@ -14,7 +14,7 @@ function set(v){ex=v;LS.s('expo',v);apply()}
 function other(){const M=window.QI_TMAP;if(!M)return'index.html';
  const top=scrollY<220,up=x=>{const c=[];for(let s=x&&x.closest('section[id^="sec-"]');s;s=s.parentElement.closest('section[id^="sec-"]'))c.push(s.id);return c};
  let p=null,cur=null;
- if(!top){p=$$('main p[id],main .eq[id]').find(x=>x.offsetParent&&x.getBoundingClientRect().bottom>200)||null;$$('main section[id^="sec-"]').forEach(x=>{if(x.getBoundingClientRect().top<140)cur=x})}
+ if(!top){p=$$('main p[id]').find(x=>x.offsetParent&&x.getBoundingClientRect().bottom>200)||null;$$('main section[id^="sec-"]').forEach(x=>{if(x.getBoundingClientRect().top<140)cur=x})}
  if(lec){const m=M[lec]||{};
   if(top){const f=$$('main section[id^="sec-"]').map(x=>m[x.id]).find(Boolean);return f?'t'+f[0]+'.html':'index.html'}
   for(const k of up(p))if(m[k])return't'+m[k][0]+'.html#'+p.id;
@@ -40,5 +40,11 @@ addEventListener('hashchange',()=>{if(hs()){if(!here&&ex!=='them')set('them');go
 if(!here&&hs()&&ex!=='them')set('them');else apply();go();bulk();addEventListener('hashchange',()=>setTimeout(bulk,60));
 /* връщане от друга страница (кеш на браузъра): изложението е това на страницата */
 addEventListener('pageshow',()=>{if(here&&LS.g('expo')!==here){LS.s('expo',here)}else if(!here){const v=LS.g('expo')==='them'?'them':'lec';if(v!==ex){ex=v;apply()}}});
+/* идване на абзац (от другото изложение, от търсенето, от понятията): формулите и изображенията над него се набират след това
+   и го изместват; докато страницата се подрежда, абзацът се държи под лентата (до първото докосване) */
+function hold(){const h=decodeURIComponent(location.hash.slice(1));if(!/^p/.test(h))return;const e=id(h);if(!e)return;let n=0,stop=false;const off=()=>{stop=true};
+ ['wheel','touchstart','keydown','mousedown'].forEach(v=>addEventListener(v,off,{once:true,passive:true}));
+ const t=setInterval(()=>{if(stop||++n>14){clearInterval(t);return}if(!e.offsetParent)return;const y=e.getBoundingClientRect().top;if(Math.abs(y-104)>20)scrollBy(0,y-104)},220)}
+if(document.readyState==='complete')hold();else addEventListener('load',hold);
 window.QIEXP={other,expo:()=>ex};
 })();
