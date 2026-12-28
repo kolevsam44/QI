@@ -14,22 +14,16 @@ body:not(.them) .by-them,body.them .by-lec{display:none!important}
 /* страници по теми: откъде е разделът (вижда се само при отбелязани редакторски бележки) */
 .card p.src{font:500 12.5px/1.3 var(--ui);color:var(--mut);margin:.2em 0 .5em;text-align:left;hyphens:manual}
 .tm>span.by-them a{white-space:nowrap}
-/* карта след всеки раздел в страниците на лекциите (докато текстът по теми не е сглобен) */
-.thcard{margin:1.1em 0 .4em;border:1px solid var(--line);border-left:3px solid var(--ac);border-radius:8px;padding:8px 10px 6px;font:400 13.5px/1.35 var(--ui);background:var(--card)}
-.thcard a{text-decoration:none;color:var(--ink)}.thcard small{display:block;font:600 11.5px/1.3 var(--ui);color:var(--mut);margin-bottom:1px}
-.thcard .hd{display:block;font-weight:600;padding-bottom:6px}.thcard .hd span{color:var(--ac)}
-.thcard .pn2{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid var(--line);padding-top:6px}.thcard .pn2 a{min-width:0}.thcard .pn2 .nx{text-align:right;grid-column:2}.thcard .pn2 .pv{grid-column:1}
-.thcard .pn2 span{display:block;overflow-wrap:anywhere}.thcard b{font-weight:600;color:var(--ac)}
 /* четене “по точки”: втори ред на лентата със “свий” и “развий”, успоредно на “назад” и “напред” */
 .ctx2{display:none}
 body.outline .ctx{border-radius:8px 8px 0 0;border-bottom:0;padding-bottom:1px}
 body.outline .ctx2{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px;padding:1px 5px 5px 51px}
 .ctx2 .vs{flex:1;min-width:0;font:400 12.5px/1.25 var(--ui);color:var(--mut)}
 .ctx .jb,.ctx2 .jb{min-width:62px;text-align:center}
-@media print{.expo,.ctx2,.thcard{display:none!important}}
+@media print{.expo,.ctx2{display:none!important}}
 /* страници по теми: израз, който в лекциите сочи към лекция, а тук е заменен (вижда се при отбелязани редакторски бележки) */
-.show-ed .rw{box-shadow:inset 0 -2px 0 var(--ac)}
-@media print{.rw{box-shadow:none!important}}
+.show-ed span.rw{box-shadow:inset 0 -2px 0 var(--ac)}
+@media print{span.rw{box-shadow:none!important}}
 
 /* двата езика: на страница с допълнения лентата е с пет бутона */
 .ctl.c5{grid-template-columns:1.25fr 1.12fr .66fr .5fr .72fr;gap:4px}
@@ -37,3 +31,29 @@ body.outline .ctx2{display:flex;align-items:center;gap:8px;background:var(--card
 /* тесен екран (320 точки): номерът и плъзгачът на широка формула не излизат извън полето */
 .eq{grid-template-columns:minmax(0,1fr) auto}.eq.below{grid-template-columns:minmax(0,1fr)}.sld{min-width:0}.sld input{min-width:0;width:0}
 @media(max-width:340px){.eq .no{white-space:normal;text-align:right;font-size:.88em}}
+/* малък чертеж в изречение (клас mi е за редовете в менютата) */
+.tk.ti{width:auto;max-width:100%}
+/* препратките “фиг. N” водят към самата фигура */
+[id^="fig-"]{scroll-margin-top:96px}
+/* списък с дълги етикети (“Принцип на стабилизацията.”): на тесен екран етикетът е на свой ред, а текстът – под него */
+@media(max-width:719.9px){.ls>li.wl{display:block}.ls>li.wl>.li{display:block;margin-bottom:.15em}}
+@media(max-width:719.9px){.ls>li.wl>div>p:first-child{scroll-margin-top:128px}}
+/* увеличен чертеж */
+.fg img.tk,.eq img.tk{cursor:zoom-in}
+.zoom{position:fixed;inset:0;z-index:60;overflow:auto;background:var(--card);cursor:zoom-out;-webkit-overflow-scrolling:touch}.zoom>div{display:flex;min-width:max-content;min-height:100%;align-items:center;justify-content:center;padding:52px 16px 24px;box-sizing:border-box}
+.zoom>button{position:fixed;top:8px;right:8px;width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 18px/1 var(--ui)}
+@media print{.zoom{display:none}}
+/* план на лекцията: препратката вътре в реда остава в реда */
+.pl .pa a{display:inline;color:var(--ac);text-decoration:underline}
+/* по-високи места за докосване: връзките в понятията и в долния ред, “назад” и “напред” */
+.tm a{display:inline-block;padding:5px 0}footer a{display:inline-block;padding:7px 5px}.ctx .jb,.ctx2 .jb{min-height:32px}
+/* номер на точка от списък, отбелязан като редакторска поправка: цветът на текста (контраст при тъмен фон) */
+.li ins.ed{color:var(--ink)}
+/* таблица, по-широка от екрана: сянка откъм скритата част */
+.tw{background:linear-gradient(90deg,var(--card) 40%,transparent) left/30px 100% no-repeat local,linear-gradient(270deg,var(--card) 40%,transparent) right/30px 100% no-repeat local,linear-gradient(90deg,rgba(0,0,0,.22),transparent) left/11px 100% no-repeat scroll,linear-gradient(270deg,rgba(0,0,0,.22),transparent) right/11px 100% no-repeat scroll}
+[data-theme=dark] .tw{background:linear-gradient(90deg,var(--card) 40%,transparent) left/30px 100% no-repeat local,linear-gradient(270deg,var(--card) 40%,transparent) right/30px 100% no-repeat local,linear-gradient(90deg,rgba(255,255,255,.3),transparent) left/11px 100% no-repeat scroll,linear-gradient(270deg,rgba(255,255,255,.3),transparent) right/11px 100% no-repeat scroll}
+@media print{.tw,[data-theme=dark] .tw{background:none}}
+.lc,.tm{scroll-margin-top:58px}
+.fg.zm{position:relative}.fg.zm::after{content:"⤢";position:absolute;right:2px;bottom:2px;width:24px;height:24px;border-radius:6px;background:color-mix(in srgb,var(--card) 80%,transparent);border:1px solid var(--line);color:var(--mut);font:600 15px/23px var(--ui);text-align:center;pointer-events:none}
+@media print{.fg.zm::after{display:none}}
+.mr .md{padding:9px 9px}.pl li>a,.pl .pa{padding:3px 0}
